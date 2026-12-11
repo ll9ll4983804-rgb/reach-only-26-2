@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.ayman.reachonly.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ReachAttackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
