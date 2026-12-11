@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "reachonly",
+  "version": "1.0.0",
+  "name": "Reach Only 26.2",
+  "description": "Reach distance mod (3.8 - 4.0) with automatic config file for 26.2.",
+  "authors": ["Ayman"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ayman.reachonly.ReachOnlyMod"
+    ]
+  },
+  "mixins": [
+    "reachonly.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "fabric-api": "*"
+  }
+}
