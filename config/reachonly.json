@@ -1,0 +1,57 @@
+package com.ayman.reachonly;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class ReachOnlyMod implements ModInitializer {
+    public static final String MOD_ID = "reachonly";
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Path CONFIG_PATH = FabricLoader.getInstance()
+            .getConfigDir()
+            .resolve(MOD_ID + ".json");
+
+    public static class ConfigData {
+        public double reachDistance = 3.8; // عدّلها إلى 4.0 أو 3.8 داخل config/reachonly.json
+    }
+
+    private static ConfigData config = new ConfigData();
+
+    public static double getReachDistance() {
+        return config.reachDistance;
+    }
+
+    @Override
+    public void onInitialize() {
+        loadOrCreateConfig();
+    }
+
+    public static void loadOrCreateConfig() {
+        try {
+            Files.createDirectories(CONFIG_PATH.getParent());
+
+            if (Files.exists(CONFIG_PATH)) {
+                String content = Files.readString(CONFIG_PATH);
+                ConfigData parsed = GSON.fromJson(content, ConfigData.class);
+                if (parsed != null) {
+                    config = parsed;
+                }
+            }
+
+            if (config.reachDistance < 1.0) {
+                config.reachDistance = 1.0;
+            } else if (config.reachDistance > 6.0) {
+                config.reachDistance = 6.0;
+            }
+
+            Files.writeString(CONFIG_PATH, GSON.toJson(config));
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to initialize config file: " + CONFIG_PATH, e);
+        }
+    }
+        }
