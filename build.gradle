@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example.reachonly'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // أضف هنا تبعيات المود الخاصة بك إذا لزم الأمر
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveBaseName = 'reach-only'
+}
